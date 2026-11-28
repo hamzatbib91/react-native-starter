@@ -1,0 +1,32 @@
+{
+  "communication": {
+    "chat": {
+      "title": "المحادثات",
+      "searchPlaceholder": "البحث في المحادثات",
+      "composerPlaceholder": "رسالة",
+      "emptyTitle": "لا توجد محادثات بعد",
+      "emptyBody": "ستظهر محادثاتك مع المعلمين وأولياء الأمور والموظفين هنا.",
+      "loadError": "تعذر تحميل المحادثات. اسحب للأسفل لإعادة المحاولة.",
+      "typing": "يكتب الآن…",
+      "online": "متصل",
+      "messageDeleted": "تم حذف هذه الرسالة",
+      "edited": "تم التعديل",
+      "forwarded": "تمت إعادة التوجيه",
+      "reply": "رد",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "editMessage": "تعديل الرسالة",
+      "you": "أنت",
+      "recordingHint": "حرر للإرسال",
+      "attachCamera": "الكاميرا",
+      "attachGallery": "مكتبة الصور",
+      "attachDocument": "مستند",
+      "headerSubtitle_one": "محادثة واحدة",
+      "headerSubtitle_other": "{{count}} محادثات",
+      "headerSubtitle_zero": "لا محادثات",
+      "headerSubtitle_two": "محادثتان",
+      "headerSubtitle_few": "{{count}} محادثات",
+      "headerSubtitle_many": "{{count}} محادثة"
+    }
+  }
+}

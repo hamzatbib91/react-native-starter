@@ -1,0 +1,28 @@
+{
+  "communication": {
+    "chat": {
+      "title": "Chats",
+      "searchPlaceholder": "Search conversations",
+      "composerPlaceholder": "Message",
+      "emptyTitle": "No conversations yet",
+      "emptyBody": "Your conversations with teachers, parents and staff will appear here.",
+      "loadError": "Could not load conversations. Pull down to try again.",
+      "typing": "typing…",
+      "online": "online",
+      "messageDeleted": "This message was deleted",
+      "edited": "edited",
+      "forwarded": "Forwarded",
+      "reply": "Reply",
+      "edit": "Edit",
+      "delete": "Delete",
+      "editMessage": "Edit message",
+      "you": "You",
+      "recordingHint": "Release to send",
+      "attachCamera": "Camera",
+      "attachGallery": "Photo library",
+      "attachDocument": "Document",
+      "headerSubtitle_one": "{{count}} conversation",
+      "headerSubtitle_other": "{{count}} conversations"
+    }
+  }
+}

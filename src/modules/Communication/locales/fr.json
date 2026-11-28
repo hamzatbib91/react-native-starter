@@ -1,0 +1,28 @@
+{
+  "communication": {
+    "chat": {
+      "title": "Discussions",
+      "searchPlaceholder": "Rechercher une conversation",
+      "composerPlaceholder": "Message",
+      "emptyTitle": "Aucune conversation",
+      "emptyBody": "Vos conversations avec les enseignants, parents et le personnel apparaîtront ici.",
+      "loadError": "Impossible de charger les conversations. Tirez vers le bas pour réessayer.",
+      "typing": "en train d'écrire…",
+      "online": "en ligne",
+      "messageDeleted": "Ce message a été supprimé",
+      "edited": "modifié",
+      "forwarded": "Transféré",
+      "reply": "Répondre",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "editMessage": "Modifier le message",
+      "you": "Vous",
+      "recordingHint": "Relâchez pour envoyer",
+      "attachCamera": "Appareil photo",
+      "attachGallery": "Galerie photo",
+      "attachDocument": "Document",
+      "headerSubtitle_one": "{{count}} conversation",
+      "headerSubtitle_other": "{{count}} conversations"
+    }
+  }
+}
