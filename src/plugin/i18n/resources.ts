@@ -7,7 +7,7 @@ import { LocaleData } from '@/shared/types/locales.type';
  * languages is an array of strings representing the languages supported by the app.
  * The strings should be in the format of a language code (e.g. 'en' or 'fr').
  */
-const languages: Array<'en' | 'fr'> = ['en', 'fr'];
+const languages: Array<'en' | 'fr' | 'ar'> = ['en', 'fr', 'ar'];
 
 /**
  * resources is an object with language codes as keys and an object with a `translation` property as values.

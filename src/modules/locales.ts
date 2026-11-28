@@ -1,5 +1,7 @@
 import { LocalesModule } from '@/shared/types/locales.type';
 import authLocales from "@/modules/Auth/locales";
+import schedulingLocales from "@/modules/Scheduling/locales";
+import communicationLocales from "@/modules/Communication/locales";
 
 /**
  * A dictionary of locales modules, keyed by module name.
@@ -17,4 +19,6 @@ import authLocales from "@/modules/Auth/locales";
  */
 export const modules: Record<string, LocalesModule> = {
     auth: authLocales,
+    scheduling: schedulingLocales,
+    communication: communicationLocales,
 };

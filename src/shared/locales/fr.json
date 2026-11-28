@@ -1,4 +1,19 @@
 {
-  "shared": {
+  "shared": {},
+  "home": {
+    "greeting": "Bonjour,",
+    "chatCard": {
+      "title": "Messages",
+      "subtitle": "Discutez avec les enseignants et le personnel"
+    },
+    "calendarCard": {
+      "title": "Calendrier",
+      "subtitle": "Événements, examens et vacances"
+    },
+    "open": "Ouvrir",
+    "tab": "Accueil",
+    "upcoming": "Événements à venir",
+    "viewAll": "Tout voir",
+    "noUpcoming": "Aucun événement à venir ce mois-ci"
   }
 }

@@ -6,9 +6,9 @@ import { resources } from './resources';
 /**
  * Change the language of the app.
  *
- * @param lang - The language to change to. Supported values are 'en' and 'fr'.
+ * @param lang - The language to change to. Supported values are 'en', 'fr' and 'ar'.
  */
-export const changeLanguage = async (lang: 'en' | 'fr') => {
+export const changeLanguage = async (lang: 'en' | 'fr' | 'ar') => {
   await i18n.changeLanguage(lang);
 };
 
