@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="Female student photo placeholder">
+  <rect width="160" height="120" fill="#FDF2F8"/>
+  <path d="M80 22a26 26 0 0 0-26 26v22h52V48a26 26 0 0 0-26-26z" fill="#F9A8D4"/>
+  <circle cx="80" cy="50" r="18" fill="#FCE7F3"/>
+  <path d="M34 120c0-26 20-42 46-42s46 16 46 42z" fill="#F9A8D4"/>
+</svg>

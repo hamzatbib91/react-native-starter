@@ -4,82 +4,89 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* e-scooly brand palette — see front-scooly/docs/brand/README.md
+       Scooly Violet #7C3AED · Light Violet #A78BFA · Deep Violet #2E1065 · Ink #18181B */
+    --background: 0 0% 100%;            /* White */
+    --foreground: 240 5.9% 10%;         /* Ink #18181B */
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 240 4.8% 95.9%;            /* zinc-100 */
+    --muted-foreground: 240 3.8% 46.1%; /* zinc-500 */
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 240 5.9% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 240 5.9% 10%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
+    --border: 240 5.9% 90%;             /* zinc-200 */
+    --input: 240 5.9% 90%;
 
-    --primary: 45 98% 52%;
-    --primary-foreground: 0 0% 20%;
+    --primary: 262 83% 58%;             /* Scooly Violet #7C3AED */
+    --primary-foreground: 0 0% 100%;    /* White on violet (5.7:1 contrast) */
 
-    --secondary: 220 60% 17%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 250 100% 98%;          /* violet-50 tint #F5F3FF */
+    --secondary-foreground: 269 84% 23%;/* Deep Violet #2E1065 */
 
-    --secondary-2: 74 80% 33%;
+    --secondary-2: 258 90% 76%;         /* Light Violet #A78BFA */
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 250 100% 98%;
+    --accent-foreground: 269 84% 23%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;           /* red-500 */
+    --destructive-foreground: 0 0% 100%;
 
-    --success: 74 80% 33%;
-    --success-foreground: 210 40% 98%;
+    --success: 142 71% 45%;             /* green-500 */
+    --success-foreground: 0 0% 100%;
 
-    --ring: 214.3 31.8% 91.4%; /* Ring color for focus states */
+    --ring: 262 83% 58%;                /* focus ring = primary violet */
 
     --radius: 0.5rem;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    --chart-1: 262 83% 58%;             /* violet */
+    --chart-2: 258 90% 76%;             /* light violet */
+    --chart-3: 269 84% 23%;             /* deep violet */
+    --chart-4: 240 5.9% 46.1%;          /* zinc */
+    --chart-5: 173 58% 39%;             /* teal accent */
   }
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+    --background: 260 45% 7%;           /* near-black with violet undertone */
+    --foreground: 0 0% 98%;             /* off-white */
 
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
+    --muted: 260 20% 15%;
+    --muted-foreground: 260 10% 65%;
 
-    --popover: 240 10% 3.9%;
+    --popover: 260 45% 7%;
     --popover-foreground: 0 0% 98%;
 
-    --card: 240 10% 3.9%;
+    --card: 260 40% 10%;
     --card-foreground: 0 0% 98%;
 
-    --border: 240 5% 26%;
-    --input: 240 3.7% 15.9%;
+    --border: 260 20% 20%;
+    --input: 260 20% 20%;
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
+    --primary: 258 90% 76%;             /* Light Violet #A78BFA on dark */
+    --primary-foreground: 269 84% 23%;  /* Deep Violet text on light violet */
 
-    --secondary: 240 3.7% 15.9%;
+    --secondary: 260 30% 16%;
     --secondary-foreground: 0 0% 98%;
 
-    --accent: 240 3.7% 15.9%;
+    --secondary-2: 262 83% 58%;         /* Scooly Violet accent on dark */
+
+    --accent: 260 30% 16%;
     --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 62.8% 45%;
     --destructive-foreground: 0 85.7% 97.3%;
 
-    --ring: 240 3.7% 15.9%;
-  
-    --radius: 0.5rem; /* Same border radius */
-    --chart-1: 12 76% 30%; /* Darker chart color */
-    --chart-2: 173 58% 24%; /* Darker chart color */
-    --chart-3: 197 37% 14%; /* Darker chart color */
-    --chart-4: 43 74% 46%; /* Darker chart color */
-    --chart-5: 27 87% 37%; /* Darker chart color */
+    --success: 142 60% 45%;
+    --success-foreground: 0 0% 98%;
+
+    --ring: 258 90% 76%;
+
+    --radius: 0.5rem;
+    --chart-1: 258 90% 76%;
+    --chart-2: 262 83% 58%;
+    --chart-3: 269 84% 23%;
+    --chart-4: 260 10% 65%;
+    --chart-5: 173 58% 39%;
   }
 }
