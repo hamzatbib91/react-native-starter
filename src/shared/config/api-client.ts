@@ -1,72 +1,68 @@
-import {
-  BACKEND_API_URL,
-  MODE_ENV,
-  AUTH_TOKEN,
-  REFRESH_TOKEN,
-  TOKEN_TYPE,
-  USER_DATA,
-} from '@/shared/constants';
+import { BACKEND_API_URL, AUTH_TOKEN, MODE_ENV } from '@/shared/constants';
 import axios, { AxiosInstance, AxiosResponse, AxiosError, InternalAxiosRequestConfig } from 'axios';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { secureStorage } from '@/shared/lib';
 import { showToast } from '@/shared/lib/toast';
 import { formatErrorApi } from '../lib';
+import { AUTH_ENDPOINTS } from '@/modules/Auth/constants/api-routes.constant';
+import { clearSession, refreshSession } from '@/modules/Auth/lib/session';
+import { useAuthStore } from '@/modules/Auth/stores/auth.store';
 
-/**
- * Axios instance configured with the backend API URL.
- */
-let apiClient: AxiosInstance = axios.create({
+interface RetriableRequestConfig extends InternalAxiosRequestConfig {
+  _retried?: boolean;
+}
+
+const PUBLIC_AUTH_ENDPOINTS = new Set([
+  AUTH_ENDPOINTS.LOGIN,
+  AUTH_ENDPOINTS.LOGOUT,
+  AUTH_ENDPOINTS.REFRESH,
+  AUTH_ENDPOINTS.FORGOT_PASSWORD,
+  AUTH_ENDPOINTS.RESET_PASSWORD,
+]);
+
+const apiClient: AxiosInstance = axios.create({
   baseURL: BACKEND_API_URL,
-  timeout: 10000, // 10 second timeout
+  timeout: 10000,
 });
 
-/**
- * Logs messages to the console in development mode.
- * @param message - The message to log.
- * @param log - Optional additional log information.
- */
-const logOnDev = (message: string, log?: any): void => {
+const logOnDev = (message: string, log?: unknown): void => {
   if (MODE_ENV === 'development') {
     console.log(message, log);
   }
 };
 
-/**
- * Checks if the data object contains any files.
- * @param data - The data object to check.
- * @returns True if the data contains files, false otherwise.
- */
-const hasFile = (data: Record<string, any>): boolean => {
-  return Object.values(data).some(value => {
-    // In React Native, we check for Blob or if the value has a uri property (for React Native files)
-    if (value instanceof Blob || (value && typeof value === 'object' && 'uri' in value)) return true;
+const hasFile = (data: Record<string, unknown>): boolean => {
+  return Object.values(data).some((value) => {
+    if (value instanceof Blob || (value && typeof value === 'object' && 'uri' in value)) {
+      return true;
+    }
     return false;
   });
 };
 
-apiClient.interceptors.request.use(async (request: InternalAxiosRequestConfig): Promise<InternalAxiosRequestConfig> => {
-  const token = await AsyncStorage.getItem(AUTH_TOKEN);
-  const { method, url } = request;
+apiClient.interceptors.request.use(async (request: InternalAxiosRequestConfig) => {
+  const token = await secureStorage.get(AUTH_TOKEN);
+  const config = request as RetriableRequestConfig;
 
   if (token && request.headers) {
-    request.headers['Authorization'] = `Bearer ${token}`;
+    request.headers.Authorization = `Bearer ${token}`;
   }
+  request.headers['X-Client'] = 'mobile';
 
   if (
     request.data &&
     typeof request.data === 'object' &&
     !(request.data instanceof FormData) &&
-    hasFile(request.data)
+    hasFile(request.data as Record<string, unknown>)
   ) {
     const formData = new FormData();
-    Object.entries(request.data).forEach(([key, value]) => {
+    Object.entries(request.data as Record<string, unknown>).forEach(([key, value]) => {
       if (value instanceof Blob || (value && typeof value === 'object' && 'uri' in value)) {
-        // Handle React Native file objects which typically have uri, type, and name properties
-        if ('uri' in value) {
-          const fileObj = value as { uri: string; type?: string; name?: string };
+        if (typeof value === 'object' && value !== null && 'uri' in value) {
+          const fileValue = value as { uri: string; type?: string; name?: string };
           formData.append(key, {
-            uri: fileObj.uri,
-            type: fileObj.type || 'application/octet-stream',
-            name: fileObj.name || 'file',
+            uri: fileValue.uri,
+            type: fileValue.type || 'application/octet-stream',
+            name: fileValue.name || 'file',
           });
         } else {
           formData.append(key, value);
@@ -81,86 +77,71 @@ apiClient.interceptors.request.use(async (request: InternalAxiosRequestConfig): 
     }
   }
 
-  logOnDev(`🚀 [${method?.toUpperCase()}] ${url} | Request`, request);
-
+  delete config._retried;
+  logOnDev(`[${request.method?.toUpperCase()}] ${request.url} request`);
   return request;
 });
 
-// Response interceptor to log responses and handle errors
 apiClient.interceptors.response.use(
-  (response: AxiosResponse): AxiosResponse => {
-    const { method, url } = response.config;
-    const { status } = response;
+  (response: AxiosResponse) => response,
+  async (error: AxiosError<{ errors?: Record<string, string | string[]>; message?: string }>) => {
+    const request = error.config as RetriableRequestConfig | undefined;
+    const method = request?.method?.toUpperCase();
+    const url = request?.url;
 
-    logOnDev(
-      `✨ [${method?.toUpperCase()}] ${url} | Response ${status}`,
-      response,
-    );
-
-    return response;
-  },
-  async (error: AxiosError<any>): Promise<never> => {
-    const { message } = error;
-    const { method, url } = error.config || {};
-
-    // Handle network errors
     if (!error.response) {
-      const errorMessage = {
-        message:
-          'Network Error: Unable to connect to the server. Please check your internet connection.',
-        status: 'error',
-      };
-
-      showToast.error(
-        'Network Error',
-        'Unable to connect to the server. Please check your internet connection.',
-      );
-
-      logOnDev(
-        `🚨 [${method?.toUpperCase()}] ${url} | Network Error | ${message}`,
-        error,
-      );
-
-      return Promise.reject(errorMessage);
+      showToast.error('Network Error', 'Unable to connect to the server. Please check your internet connection.');
+      logOnDev(`[${method}] ${url} network error`, error.message);
+      return Promise.reject(error);
     }
 
     const { status, data } = error.response;
 
-    // Handle authentication errors
-    if (status === 401) {
-      await AsyncStorage.multiRemove([
-        AUTH_TOKEN,
-        REFRESH_TOKEN,
-        TOKEN_TYPE,
-        USER_DATA,
-      ]);
-      showToast.error(
-        'Authentication Error',
-        'Your session has expired. Please log in again.',
+    if (
+      status === 401 &&
+      request &&
+      !PUBLIC_AUTH_ENDPOINTS.has(url ?? '') &&
+      !request._retried &&
+      (await secureStorage.get(AUTH_TOKEN))
+    ) {
+      request._retried = true;
+      try {
+        const failedToken = await secureStorage.get(AUTH_TOKEN);
+        const token = await refreshSession(failedToken ?? undefined);
+        request.headers = request.headers ?? {};
+        request.headers.Authorization = `Bearer ${token}`;
+        return apiClient.request(request);
+      } catch {
+        await Promise.all([
+          clearSession(),
+          Promise.resolve().then(() => useAuthStore.getState().setStatus('unauthenticated')),
+        ]);
+        return Promise.reject(error.response.data);
+      }
+    }
+
+    if (status === 401 && request && PUBLIC_AUTH_ENDPOINTS.has(url ?? '') && url !== AUTH_ENDPOINTS.LOGOUT) {
+      await clearSession();
+      useAuthStore.getState().setStatus('unauthenticated');
+    }
+
+    if (status === 422 && data?.errors) {
+      const rawErrors = Object.fromEntries(
+        Object.entries(data.errors).map(([key, value]) => [
+          key,
+          Array.isArray(value) ? value : [value],
+        ]),
       );
+      const denormalizedErrors = formatErrorApi(rawErrors);
+      error.response.data = {
+        ...data,
+        errors: denormalizedErrors,
+      } as typeof error.response.data;
     }
 
-    // Handle validation errors
-    if (status === 422 && data.errors) {
-      const denormalizedErrors = formatErrorApi(data.errors);
-      error.response.data = { ...data, errors: denormalizedErrors };
-      showToast.error('Validation Error', Object.values(denormalizedErrors)[0]);
+    if (status !== 422) {
+      logOnDev(`[${method}] ${url} error ${status}`, data?.message);
     }
-
-    // Handle other errors
-    if (status !== 401 && status !== 422) {
-      showToast.error(
-        'Error',
-        data?.message || 'An unexpected error occurred.',
-      );
-    }
-
-    logOnDev(
-      `🚨 [${method?.toUpperCase()}] ${url} | Error ${status} | ${
-        data?.message || message
-      }`,
-      error,
-    );
 
     return Promise.reject(error.response.data);
   },
