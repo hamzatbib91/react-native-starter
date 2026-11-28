@@ -1,6 +1,6 @@
 {
-    "login": {
-      "title": "Connectez-vous à votre compte",
+  "login": {
+    "title": "Connectez-vous à votre compte",
     "email": "E-mail",
     "password": "Mot de passe",
     "rememberMe": "Se souvenir de moi",
@@ -14,14 +14,20 @@
     "emailPlaceholder": "votre@email.com",
     "passwordPlaceholder": "••••••••",
     "success": "Connexion réussie !",
-
     "error": {
+      "generic": "Échec de la connexion. Veuillez réessayer.",
       "emailRequired": "L'e-mail est requis",
       "emailInvalid": "L'adresse e-mail doit être valide",
       "passwordRequired": "Le mot de passe est requis",
-      "passwordMinLength": "Le mot de passe doit comporter au moins 8 caractères",
-      "generic": "Échec de la connexion. Veuillez réessayer."
-
-    }
+      "passwordMinLength": "Le mot de passe doit comporter au moins 8 caractères"
+    },
+    "welcome": "Bienvenue sur e-scooly",
+    "tagline": "Votre école, toujours dans votre poche"
+  },
+  "forgotPassword": {
+    "title": "Réinitialisez votre mot de passe",
+    "submit": "Envoyer le lien",
+    "success": "Si le compte existe, un lien de réinitialisation a été envoyé.",
+    "subtitle": "Entrez votre e-mail et nous vous enverrons un lien de réinitialisation"
   }
 }

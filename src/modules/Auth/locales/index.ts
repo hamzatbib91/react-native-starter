@@ -1,5 +1,6 @@
 import en from './en.json';
 import fr from './fr.json';
+import ar from './ar.json';
 
 /**
  * Module containing locale data for the Auth module.
@@ -10,4 +11,5 @@ import fr from './fr.json';
 export default {
   en,
   fr,
+  ar,
 };

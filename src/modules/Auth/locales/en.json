@@ -20,6 +20,14 @@
       "emailInvalid": "Must be a valid email address",
       "passwordRequired": "Password is required",
       "passwordMinLength": "Password must be at least 8 characters"
-    }
+    },
+    "welcome": "Welcome to e-scooly",
+    "tagline": "Your school, always in your pocket"
+  },
+  "forgotPassword": {
+    "title": "Reset your password",
+    "submit": "Send reset link",
+    "success": "If the account exists, a reset link has been sent.",
+    "subtitle": "Enter your email and we'll send you a reset link"
   }
 }
