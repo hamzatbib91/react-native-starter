@@ -1,0 +1,30 @@
+{
+  "scheduling": {
+    "calendar": {
+      "title": "Calendrier",
+      "upcomingEvents": "Événements à venir",
+      "noEvents": "Aucun événement ce mois-ci",
+      "noEventsForDay": "Aucun événement ce jour-là",
+      "schoolClosed": "École fermée",
+      "allDay": "Toute la journée",
+      "retry": "Réessayer",
+      "loadError": "Impossible de charger le calendrier. Veuillez réessayer.",
+      "types": {
+        "all": "Tous",
+        "holiday": "Vacances",
+        "exam": "Examen",
+        "meeting": "Réunion",
+        "activity": "Activité",
+        "pedagogical": "Pédagogique",
+        "academic": "Académique"
+      },
+      "audiences": {
+        "all": "Tout le monde",
+        "students": "Élèves",
+        "teachers": "Enseignants",
+        "parents": "Parents",
+        "staff": "Personnel"
+      }
+    }
+  }
+}

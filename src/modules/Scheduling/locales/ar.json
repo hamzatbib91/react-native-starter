@@ -1,0 +1,30 @@
+{
+  "scheduling": {
+    "calendar": {
+      "title": "التقويم",
+      "upcomingEvents": "الأحداث القادمة",
+      "noEvents": "لا توجد أحداث هذا الشهر",
+      "noEventsForDay": "لا توجد أحداث في هذا اليوم",
+      "schoolClosed": "المدرسة مغلقة",
+      "allDay": "طوال اليوم",
+      "retry": "إعادة المحاولة",
+      "loadError": "تعذر تحميل التقويم. حاول مرة أخرى.",
+      "types": {
+        "all": "الكل",
+        "holiday": "عطلة",
+        "exam": "امتحان",
+        "meeting": "اجتماع",
+        "activity": "نشاط",
+        "pedagogical": "تربوي",
+        "academic": "أكاديمي"
+      },
+      "audiences": {
+        "all": "الجميع",
+        "students": "الطلاب",
+        "teachers": "المعلمون",
+        "parents": "أولياء الأمور",
+        "staff": "الموظفون"
+      }
+    }
+  }
+}

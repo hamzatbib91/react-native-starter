@@ -1,0 +1,30 @@
+{
+  "scheduling": {
+    "calendar": {
+      "title": "Calendar",
+      "upcomingEvents": "Upcoming Events",
+      "noEvents": "No events this month",
+      "noEventsForDay": "No events on this day",
+      "schoolClosed": "School closed",
+      "allDay": "All day",
+      "retry": "Retry",
+      "loadError": "Unable to load the calendar. Please try again.",
+      "types": {
+        "all": "All",
+        "holiday": "Holiday",
+        "exam": "Exam",
+        "meeting": "Meeting",
+        "activity": "Activity",
+        "pedagogical": "Pedagogical",
+        "academic": "Academic"
+      },
+      "audiences": {
+        "all": "Everyone",
+        "students": "Students",
+        "teachers": "Teachers",
+        "parents": "Parents",
+        "staff": "Staff"
+      }
+    }
+  }
+}
